@@ -16,7 +16,6 @@ type RegisterFormProps = {
   onSuccess: () => void
 }
 
-// Limits mirror the backend's UserCreate schema.
 export function RegisterForm({ onSuccess }: RegisterFormProps) {
   const { t } = useTranslation()
   const { register, handleSubmit, formState } = useForm<RegisterValues>()

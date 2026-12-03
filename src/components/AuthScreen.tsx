@@ -8,7 +8,6 @@ type AuthScreenProps = {
   title: string
   mascot: 'duckLogin' | 'duckRegister'
   onClose: () => void
-  /** A short message shown above the form, e.g. why the user has to log in again. */
   notice?: string
   children: ReactNode
 }

@@ -9,7 +9,6 @@ type BadgeTileProps = {
   badge: Badge
 }
 
-/** One badge on the Achievements page: the unlock date when earned, progress otherwise. */
 export function BadgeTile({ badge }: BadgeTileProps) {
   const { t, i18n } = useTranslation()
 

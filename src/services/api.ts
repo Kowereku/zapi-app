@@ -3,7 +3,6 @@ import i18n from '@/locale'
 
 const API_URL = import.meta.env.VITE_API_URL.replace(/\/$/, '')
 
-/** Learning area picked on the Choice page; courses are preset per area. */
 export type Track = 'data_science' | 'linux' | 'backend'
 
 export type User = {
@@ -13,7 +12,6 @@ export type User = {
   total_xp: number
   streak_days: number
   best_streak: number
-  /** Level reached with total_xp; level_xp and next_level_xp are its XP thresholds. */
   level: number
   level_xp: number
   next_level_xp: number
@@ -76,7 +74,6 @@ export type Exercise = {
   content: string
   code_snippet: string | null
   correct_answer: string
-  /** Choices or tiles (`string[]`), matching pairs (`[left, right][]`), or `null`. */
   options: string[] | [string, string][] | null
 }
 
@@ -106,7 +103,6 @@ export type Badge = {
   family: BadgeFamily
   goal: number
   progress: number
-  /** Null until the badge is earned. */
   awarded_at: string | null
 }
 
@@ -121,10 +117,8 @@ export type LessonCompleteResponse = {
   course_completed: { course_id: number; course_name: string; bonus_xp: number } | null
   streak_days: number
   new_badges: Badge[]
-  /** The level-up popup shows when level_after > level_before. */
   level_before: number
   level_after: number
-  /** Position in the ranking after this completion; null while the user has no XP. */
   rank: number | null
 }
 
@@ -138,7 +132,6 @@ export type LeaderboardEntry = {
 
 export type Leaderboard = {
   top: LeaderboardEntry[]
-  /** The current user's own row; null while they have no XP. */
   me: LeaderboardEntry | null
 }
 
@@ -200,7 +193,6 @@ export type UserProgress = {
 
 export class ApiRequestError extends Error {
   status: number
-  /** A 401 outside login and register: the session ended, not a wrong password. */
   sessionExpired: boolean
 
   constructor(message: string, status: number, sessionExpired = false) {
@@ -210,10 +202,8 @@ export class ApiRequestError extends Error {
   }
 }
 
-/** 401 responses that mean the session has expired (see apiFetch). */
 const expiredSessionResponses = new WeakSet<Response>()
 
-/** Here a 401 means wrong credentials; everywhere else it means the session is gone. */
 const publicEndpoints = ['/api/auth/login', '/api/auth/register']
 
 const buildApiRequestError = async (response: Response) => {
@@ -228,12 +218,7 @@ const buildApiRequestError = async (response: Response) => {
   )
 }
 
-/** A request with no answer by then fails with a TimeoutError instead of spinning forever. */
 const REQUEST_TIMEOUT_MS = 15_000
-/**
- * AI calls get longer. For check and chat the backend's own AI limit (60 s) is shorter, so it
- * answers first with its "Ducky is unavailable" error; the warm-up is fire-and-forget.
- */
 const AI_TIMEOUT_MS = 90_000
 
 const apiFetch = async (
@@ -249,16 +234,12 @@ const apiFetch = async (
     headers: {
       'Content-Type': 'application/json',
       'Accept-Language': i18n.language,
-      // The backend counts streak days in the user's own time zone, not UTC.
       'X-Timezone': Intl.DateTimeFormat().resolvedOptions().timeZone,
       ...(token && { Authorization: `Bearer ${token}` }),
       ...options.headers,
     },
   })
 
-  // Marked here, ended in one place: the query client's error handler (lib/sessionExpiry).
-  // A missing token (deleted, or logged out in another tab) counts too; a token that changed
-  // while the request was in flight means the user already logged in again.
   if (
     response.status === 401 &&
     !publicEndpoints.includes(endpoint) &&
@@ -375,7 +356,6 @@ export const completeLesson = async ({
 }: {
   lesson_id: number
   mistakes_made: number
-  /** Code exercises in this run solved by typing; each counts once per user towards "Own code". */
   code_exercise_ids?: number[]
 }): Promise<LessonCompleteResponse> => {
   const response = await apiFetch(`/api/lessons/${lesson_id}/complete`, {

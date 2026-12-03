@@ -28,7 +28,6 @@ export function CourseCard({ course, progress }: CourseCardProps) {
           : progress > 0
             ? t('courses.continue')
             : t('courses.start')}
-        {/* Says which course, for screen readers and search engines; sighted users see the card. */}
         <span className="sr-only"> {course.name}</span>
       </Link>
     </Card>

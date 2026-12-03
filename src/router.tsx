@@ -17,13 +17,11 @@ import { ResetPasswordPage } from '@/pages/ResetPasswordPage'
 import { RouteErrorPage } from '@/pages/RouteErrorPage'
 import { StartPage } from '@/pages/StartPage'
 
-// The code editor and Prism are only needed in lessons, so they download with this page.
-// eslint-disable-next-line react-refresh/only-export-components -- the rule is about hot reload only
 const LessonPage = lazy(() =>
   import('@/pages/LessonPage').then((module) => ({ default: module.LessonPage })),
 )
 
-/** The app's routes; exported so code outside React (the session-expiry handler) can navigate. */
+/** App routes */
 export const router = createBrowserRouter([
   {
     element: (
@@ -42,11 +40,9 @@ export const router = createBrowserRouter([
           { path: '/forgot-password', Component: ForgotPasswordPage },
         ],
       },
-      // Not guest-only: the emailed link must work even in a browser that is still logged in.
       { path: '/reset-password', Component: ResetPasswordPage },
       { path: '*', Component: NotFoundPage },
     ],
-    // A page that throws while rendering shows the friendly crash screen, not a blank page.
     ErrorBoundary: RouteErrorPage,
   },
   {

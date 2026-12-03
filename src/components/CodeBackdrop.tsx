@@ -39,7 +39,6 @@ function FallingSnippet({ text }: { text: string }) {
         animationDuration: `${duration}s`,
         animationDelay: `${delay}s`,
       }}
-      // Respawn in a new column each time the snippet falls off the bottom.
       onAnimationIteration={() => setLeft(random(0, 75))}
     >
       {text}

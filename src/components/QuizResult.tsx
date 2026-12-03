@@ -49,7 +49,6 @@ export function QuizResult({
 
   const closeLevelUp = () => {
     setLevelUpSeen(true)
-    // Focus lands on the next likely step instead of falling back to <body>.
     requestAnimationFrame(() => backToCourse.current?.focus())
   }
 

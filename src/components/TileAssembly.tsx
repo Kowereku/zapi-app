@@ -7,15 +7,12 @@ import { shuffle } from '@/utils/shuffle'
 type TileAssemblyProps = {
   tiles: string[]
   checked: boolean
-  /** Called with the picked tiles, in order, after every tap. */
   onChange: (picked: string[]) => void
   tileClassName?: string
 }
 
-/** Tap tiles from a shuffled pool to build an answer; tap a picked tile to put it back. */
 export function TileAssembly({ tiles, checked, onChange, tileClassName }: TileAssemblyProps) {
   const { t } = useTranslation()
-  // Tiles can repeat (e.g. two "("), so each one gets its index as an id.
   const [pool] = useState(() => shuffle(tiles.map((text, id) => ({ id, text }))))
   const [picked, setPicked] = useState<typeof pool>([])
 

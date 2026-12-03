@@ -14,7 +14,6 @@ type BadgeMedalProps = {
   size?: keyof typeof sizes
 }
 
-/** A yellow ring for an earned badge; grey, faded and locked for one not earned yet. */
 export function BadgeMedal({ family, earned, size = 'md' }: BadgeMedalProps) {
   const { ring, icon, lock } = sizes[size]
   const Icon = familyIcon[family]

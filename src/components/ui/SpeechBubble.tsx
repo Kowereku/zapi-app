@@ -1,7 +1,6 @@
 import type { ComponentProps } from 'react'
 import { cn } from '@/utils/cn'
 
-// Tails point up at Ducky on phones (bubble below him) and left from `sm` (bubble beside him).
 const variants = {
   speech:
     'rounded-card before:-top-3 before:left-1/2 before:size-6 before:-translate-x-1/2 before:rotate-45 before:rounded-sm sm:before:top-auto sm:before:bottom-5 sm:before:-left-3 sm:before:translate-x-0',

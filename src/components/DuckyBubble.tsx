@@ -9,7 +9,6 @@ const dotDelays = ['', '[animation-delay:150ms]', '[animation-delay:300ms]']
 type DuckyBubbleProps = {
   children: ReactNode
   live?: boolean
-  /** Shows a thought bubble with animated dots instead of the message, e.g. while the AI answers. */
   thinking?: boolean
 }
 

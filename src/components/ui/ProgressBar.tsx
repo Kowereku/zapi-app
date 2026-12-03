@@ -4,7 +4,6 @@ type ProgressBarProps = {
   value: number
   label: string
   showValue?: boolean
-  /** Spoken instead of the bare percentage, e.g. "40 / 300 XP". */
   valueText?: string
   className?: string
 }

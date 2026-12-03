@@ -25,9 +25,3 @@ dist-ssr
 
 # Environmental variables
 .env
-
-# AI markdown files
-CLAUDE.md
-REMAINING_WORK.md
-docs/
-.superpowers/

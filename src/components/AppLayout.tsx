@@ -9,19 +9,14 @@ import { useWarmUpAi } from '@/hooks/useWarmUpAi'
 import { session } from '@/lib/session'
 import { cn } from '@/utils/cn'
 
-// Icon-only on phones, so the tap area is padded out; the matching negative margin keeps the
-// header's layout width unchanged (the nav only just fits at 360px).
 const iconLinkClass = '-m-1.5 inline-flex items-center gap-1 p-1.5 hover:underline'
 
 type HeaderStatProps = {
   icon: LucideIcon
-  /** What phones show, e.g. "1120"; screen readers always get the full text. */
   short: ReactNode
   full: string
   className?: string
 }
-
-/** A header number that shortens to icon + value on phones, e.g. "1120" instead of "1120 XP". */
 function HeaderStat({ icon: Icon, short, full, className }: HeaderStatProps) {
   return (
     <span className={cn('inline-flex items-center gap-1', className)}>
@@ -41,7 +36,6 @@ export function AppLayout() {
   const { data: user, isPending } = useCurrentUser()
   useWarmUpAi()
 
-  // Accounts created before the Choice page existed pick their area on the next visit.
   if (user && !user.track) {
     return <Navigate to="/choice" replace />
   }
@@ -54,7 +48,6 @@ export function AppLayout() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      {/* On phones the nav gets its own row under the logo, so it never runs off the screen. */}
       <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-chrome px-4 py-2 text-ink sm:h-16 sm:flex-nowrap sm:px-6 sm:py-0">
         <Link to="/home" className="flex items-center gap-3">
           <Mascot variant="rubberDuck" size="icon" />
@@ -82,7 +75,6 @@ export function AppLayout() {
                   short={user.streak_days}
                   full={t('nav.streak', { count: user.streak_days })}
                 />
-                {/* On phones only the icons show; the labels stay readable for screen readers. */}
                 <Link to="/ranking" className={iconLinkClass}>
                   <Trophy aria-hidden className="size-5 shrink-0" />
                   <span className="sr-only sm:not-sr-only">{t('nav.ranking')}</span>

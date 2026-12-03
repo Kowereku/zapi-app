@@ -46,8 +46,6 @@ export function RankingPage() {
           <p className="text-lg">{t('ranking.empty')}</p>
         </Card>
       ) : (
-        // Each row says its own position (ties share one), so the list isn't numbered;
-        // role="list" keeps the list semantics that Safari drops when the bullets are removed.
         <ul role="list" className="flex flex-col gap-3">
           {top.map((entry) => (
             <li key={`${entry.position}-${entry.username}`}>
@@ -59,7 +57,6 @@ export function RankingPage() {
 
       {me && !meInTop && (
         <>
-          {/* Only when someone ahead of the learner isn't listed. */}
           {me.position - 1 > top.length && (
             <p aria-hidden className="text-center text-2xl font-bold text-on-page">
               · · ·

@@ -4,13 +4,12 @@ import { useTranslation } from 'react-i18next'
 import { DuckyBubble } from '@/components/DuckyBubble'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 
-/** Shown instead of a blank page when rendering a page throws. */
+/** Shown instead of a blank page */
 export function RouteErrorPage() {
   const { t } = useTranslation()
   const error = useRouteError()
 
   useEffect(() => {
-    // Kept in the console for debugging; learners only see the friendly message.
     console.error(error)
   }, [error])
 

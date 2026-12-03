@@ -15,7 +15,6 @@ type ResetPasswordFormProps = {
   onSuccess: () => void
 }
 
-// Limits mirror the backend's ResetPasswordData schema, the same as at sign-up.
 export function ResetPasswordForm({ token, onSuccess }: ResetPasswordFormProps) {
   const { t } = useTranslation()
   const { register, handleSubmit, formState } = useForm<ResetPasswordValues>()

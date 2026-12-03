@@ -2,7 +2,6 @@ import type { TFunction } from 'i18next'
 import { ApiRequestError } from '@/services/api'
 import { errorKind } from '@/utils/errorKind'
 
-// The backend answers in English; the messages a user can run into are translated here.
 const apiMessages: Record<string, string> = {
   'Wrong email/username or password': 'errors.api.wrongCredentials',
   'Username is already taken.': 'errors.api.usernameTaken',

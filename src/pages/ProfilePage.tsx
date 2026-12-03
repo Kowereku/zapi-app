@@ -158,7 +158,6 @@ export function ProfilePage() {
                 valueText={levelText}
                 showValue={false}
               />
-              {/* XP within the current level, so the text and the bar show the same share. */}
               <span className="shrink-0 font-semibold">{levelText}</span>
             </div>
           </div>

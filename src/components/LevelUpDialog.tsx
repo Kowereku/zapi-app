@@ -10,11 +10,6 @@ import { cn } from '@/utils/cn'
 type LevelUpDialogProps = LevelUp & {
   onClose: () => void
 }
-
-/**
- * Celebrates reaching a new level. A native modal dialog: it traps focus, Escape closes it,
- * and the page behind is dimmed through ::backdrop.
- */
 export function LevelUpDialog({ level, rank, onClose }: LevelUpDialogProps) {
   const { t } = useTranslation()
   const titleId = useId()
@@ -24,7 +19,6 @@ export function LevelUpDialog({ level, rank, onClose }: LevelUpDialogProps) {
 
   useEffect(() => {
     if (dialog.current && !dialog.current.open) dialog.current.showModal()
-    // The popup opens on its own after a save, so a stray Enter must not navigate away.
     closeButton.current?.focus()
   }, [])
 
@@ -34,8 +28,6 @@ export function LevelUpDialog({ level, rank, onClose }: LevelUpDialogProps) {
       onClose={onClose}
       aria-labelledby={titleId}
       aria-describedby={rank !== null ? rankId : undefined}
-      // The global yellow focus ring is invisible on the white card, so it turns dark in here.
-      // The backdrop colour is literal: some browsers don't pass theme variables to ::backdrop.
       className="m-auto w-[min(36rem,calc(100%-2rem))] rounded-card border-4 border-primary bg-surface p-6 text-center text-ink shadow-[0_0_60px_rgba(255,204,0,0.5)] backdrop:bg-[rgb(0_0_0/0.55)] **:focus-visible:outline-ink sm:p-10"
     >
       <div className="flex flex-col items-center gap-3">

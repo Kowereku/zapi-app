@@ -54,13 +54,11 @@ export function LessonRun({
   const [index, setIndex] = useState(0)
   const [hearts, setHearts] = useState(5)
   const [mistakes_made, setMistakesMade] = useState(0)
-  // Code exercises answered correctly by typing; they count towards the "Own code" badges.
   const [solvedCodeIds, setSolvedCodeIds] = useState<number[]>([])
   const [newBadges, setNewBadges] = useState<Badge[]>([])
   const [levelUp, setLevelUp] = useState<LevelUp | null>(null)
   const [correct, setCorrect] = useState<boolean | null>(null)
   const [answer, setAnswer] = useState('')
-  // False when a code exercise is answered with blocks (Dual mode).
   const [typed, setTyped] = useState(true)
   const [checked, setChecked] = useState(false)
   const [aiUnavailable, setAiUnavailable] = useState(false)
@@ -68,7 +66,6 @@ export function LessonRun({
   const [isCompleting, setIsCompleting] = useState(false)
   const [alertError, setAlertError] = useState<string | null>(null)
 
-  // Only exercises with the data their type needs can be played.
   const exercises = lesson.exercises.filter((exercise) =>
     exercise.type === 'code'
       ? exercise.code_snippet
@@ -101,7 +98,6 @@ export function LessonRun({
       setLevelUp(announcements.toLevelUp(result))
       setNewBadges(await announcements.toAnnounce(result.new_badges))
 
-      // Also record final lesson progress state as completed
       await saveProgress
         .mutateAsync({
           lesson_id: lesson.id,
@@ -169,7 +165,6 @@ export function LessonRun({
     setCorrect(passed)
     setAiUnavailable(nextAiUnavailable)
     setChecked(true)
-    // Only typed code counts towards the "Own code" badges, not code built from blocks.
     if (passed && exercise.type === 'code' && typed) {
       setSolvedCodeIds([...solvedCodeIds, exercise.id])
     }
@@ -181,7 +176,6 @@ export function LessonRun({
 
   const check = () => {
     setAlertError(null)
-    // Blocks have only one correct order, so a wrong block answer needs no AI check either.
     if (exercise.type !== 'code' || correct || !typed) {
       finish(correct === true)
       return
@@ -190,8 +184,6 @@ export function LessonRun({
       { exercise_id: exercise.id, answer },
       {
         onSuccess: (result) => finish(result.passed),
-        // The answer already differs from the model answer, so without Ducky it counts as wrong;
-        // the nap note explains why when the server or the AI is unavailable.
         onError: (error) => finish(false, isUnavailable(error)),
       },
     )

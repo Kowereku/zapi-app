@@ -22,7 +22,6 @@ export function ChoicePage() {
 
   return (
     <div className="flex min-h-dvh flex-col px-4 py-4 sm:px-8">
-      {/* Users who already picked an area came here to change it, so they can go back. */}
       <div className="h-10">
         {user?.track && (
           <CloseButton

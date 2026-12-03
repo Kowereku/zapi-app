@@ -44,7 +44,6 @@ export function QuizChat({ exercise, onPassed }: QuizChatProps) {
   }
 
   const unavailable = chat.error && isUnavailable(chat.error)
-  // Ducky keeps one bubble with his latest message; only the learner's latest answer is shown.
   const lastAnswer = chat.isPending ? draft.trim() : messages.at(-2)?.content
 
   return (
@@ -61,7 +60,6 @@ export function QuizChat({ exercise, onPassed }: QuizChatProps) {
 
       {chat.error &&
         (unavailable ? (
-          // Ducky can't answer, so the question can be skipped and the quiz still finished.
           <Button size="lg" onClick={onPassed} className="self-start">
             {t('quiz.skip')}
           </Button>

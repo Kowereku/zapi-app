@@ -40,7 +40,6 @@ export function LessonComplete({
 
   const closeLevelUp = () => {
     setLevelUpSeen(true)
-    // The button that led here is gone, so focus moves to the main action instead of <body>.
     requestAnimationFrame(() => primaryAction.current?.focus())
   }
 

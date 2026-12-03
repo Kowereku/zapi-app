@@ -12,7 +12,6 @@ type MatchingExerciseProps = {
 
 export function MatchingExercise({ exercise, checked, onChange }: MatchingExerciseProps) {
   const options = exercise.options as [string, string][]
-  // Left and right sides are referred to by the index of their original pair.
   const [rights] = useState(() => shuffle(options.map((_, index) => index)))
   const [pairs, setPairs] = useState<{ left: number; right: number }[]>([])
   const [left, setLeft] = useState<number | null>(null)

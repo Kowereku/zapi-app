@@ -30,7 +30,6 @@ export function AchievementsPage() {
 
   const list = badges.data
   const earned = list.filter((badge) => badge.awarded_at).length
-  // Families in the order their first badge appears, which is the definition order.
   const families = [...new Set(list.map((badge) => badge.family))]
 
   return (

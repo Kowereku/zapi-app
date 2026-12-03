@@ -10,7 +10,6 @@ type FeedbackPanelProps = {
   exercise: Exercise
   answer: string
   language: string
-  /** Ducky couldn't check the answer, so it was compared with the model answer instead. */
   aiUnavailable: boolean
   onContinue: () => void
   continueLabel?: string

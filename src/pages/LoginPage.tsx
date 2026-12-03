@@ -6,7 +6,6 @@ import { LoginForm } from '@/components/LoginForm'
 export function LoginPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  // `expired` is set by the session-expiry handler, `reset` after a new password was saved.
   const [searchParams] = useSearchParams()
   const notice = searchParams.has('expired')
     ? t('auth.sessionExpired')

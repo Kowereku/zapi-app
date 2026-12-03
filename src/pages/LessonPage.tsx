@@ -26,12 +26,10 @@ export function LessonPage() {
   const error = lesson.error ?? course.error ?? progress.error
   const retryFailed = useRetryFailedQueries()
 
-  // A failed background refetch must not replace a lesson that is already on screen.
   if (error && !(lesson.data && course.data && progress.data)) {
     return (
       <main className="flex min-h-dvh flex-col items-center justify-center gap-6 px-4">
         <ErrorState error={error} onRetry={retryFailed} />
-        {/* Lessons have no header, so this is the way out while the server is unreachable. */}
         <Link
           replace
           to={coursePath}
@@ -72,7 +70,6 @@ export function LessonPage() {
 
   return (
     <LessonRun
-      // A new lesson or a retry starts a fresh run (question 1, full hearts).
       key={`${lesson_id}-${attempt}`}
       lesson={lesson.data}
       courseId={course_id}

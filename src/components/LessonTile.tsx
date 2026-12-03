@@ -19,7 +19,6 @@ type LessonTileProps = {
   to: string
 }
 
-// Entering and leaving a lesson replace the history entry, so Back never returns into a finished one.
 export function LessonTile({ lesson, status, to }: LessonTileProps) {
   const { t } = useTranslation()
   const className = cn(
@@ -31,7 +30,6 @@ export function LessonTile({ lesson, status, to }: LessonTileProps) {
     <>
       <Icon aria-hidden className="size-6 shrink-0" />
       <span className="flex-1 text-lg font-semibold">{lesson.title}</span>
-      {/* Replaying a done lesson gives no XP, so only upcoming lessons show it. */}
       <span className="text-sm font-semibold">
         {status === 'current' && t('courses.start')}
         {status === 'locked' && t('nav.xp', { count: lesson.xp_reward })}

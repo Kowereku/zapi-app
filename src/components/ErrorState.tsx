@@ -12,10 +12,8 @@ type ErrorStateProps = {
   onRetry: () => void
 }
 
-/** The approved "Ducky can't reach the server" card: what went wrong, and a way to try again. */
 export function ErrorState({ error, onRetry }: ErrorStateProps) {
   const { t } = useTranslation()
-  // A failed query keeps its error status while it is fetched again, even with cached data.
   const retrying = useIsFetching({ predicate: isFailed }) > 0
   const kind = errorKind(error)
   const title =

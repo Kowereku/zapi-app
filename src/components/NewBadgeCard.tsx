@@ -7,7 +7,6 @@ type NewBadgeCardProps = {
   badge: Badge
 }
 
-/** Announces a badge earned by the lesson or quiz that was just completed. */
 export function NewBadgeCard({ badge }: NewBadgeCardProps) {
   const { t } = useTranslation()
 

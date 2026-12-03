@@ -17,7 +17,6 @@ type CodeExerciseProps = {
   exercise: Exercise
   language: string
   checked: boolean
-  /** `typed` is false for an answer built from blocks, which doesn't count as own code. */
   onChange: (correct: boolean | null, answer: string, typed: boolean) => void
 }
 
@@ -29,7 +28,7 @@ export function CodeExercise({ exercise, language, checked, onChange }: CodeExer
   const [code, setCode] = useState('')
   const [tiles] = useState(() => buildCodeTiles(snippet, language))
 
-  // Dual mode: switching starts the answer over, and the choice is remembered on this device.
+  // Dual mode
   const switchMode = () => {
     const next = mode === 'typing' ? 'blocks' : 'typing'
     setMode(next)
